@@ -12,6 +12,8 @@ import WorkflowExecutions from "./pages/WorkflowExecutions";
 import WorkflowBuilder from "./pages/WorkflowBuilder";
 import CorrelationWorkflowBuilder from "./pages/CorrelationWorkflowBuilder";
 import CorrelationWorkflows from "./pages/CorrelationWorkflows";
+import IncidentMindVoice from "./pages/IncidentMindVoice";
+
 
 export default function App() {
   return (
@@ -78,6 +80,11 @@ export default function App() {
             <Route
               path="/correlation-workflow-builder/:id"
               element={<CorrelationWorkflowBuilder />}
+            />
+
+            <Route
+              path="/incidentmind-voice"
+              element={<IncidentMindVoice />}
             />
           </Route>
         </Route>

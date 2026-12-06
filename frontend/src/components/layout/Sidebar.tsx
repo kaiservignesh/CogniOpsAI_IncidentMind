@@ -1,4 +1,4 @@
-import {
+﻿import {
   Box,
   Button,
   Divider,
@@ -13,6 +13,10 @@ import { logout } from "../../api/client";
 
 const menuItems = [
   { label: "Dashboard", path: "/" },
+  {
+  label: "IncidentMind Voice",
+  path: "/incidentmind-voice",
+  },
   { label: "Alerts", path: "/alerts" },
   { label: "Situations", path: "/situations" },
   {
@@ -35,6 +39,7 @@ const menuItems = [
     label: "Workflow Executions",
     path: "/workflow-executions",
   },
+
 ];
 
 export default function Sidebar() {

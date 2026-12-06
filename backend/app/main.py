@@ -14,6 +14,7 @@ from app.models.situation import Situation
 from app.models.user import User
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.incidentmind.router import router as incidentmind_router
 
 
 
@@ -56,3 +57,4 @@ app.include_router(correlation_router)
 app.include_router(ai_router)
 app.include_router(workflow_router)
 app.include_router(correlation_policy_router)
+app.include_router(incidentmind_router)

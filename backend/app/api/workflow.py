@@ -145,3 +145,52 @@ def run_execution(
         )
 
     return execution
+
+@router.post(
+    "/executions/{execution_id}/approve",
+    response_model=WorkflowExecutionResponse,
+)
+def approve_execution(
+    execution_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    service = WorkflowPolicyService()
+
+    execution = service.approve_execution(
+        db,
+        execution_id,
+    )
+
+    if execution is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Workflow execution not found",
+        )
+
+    return execution
+
+
+@router.post(
+    "/executions/{execution_id}/reject",
+    response_model=WorkflowExecutionResponse,
+)
+def reject_execution(
+    execution_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    service = WorkflowPolicyService()
+
+    execution = service.reject_execution(
+        db,
+        execution_id,
+    )
+
+    if execution is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Workflow execution not found",
+        )
+
+    return execution

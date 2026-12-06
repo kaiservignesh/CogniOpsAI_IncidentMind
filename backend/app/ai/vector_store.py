@@ -1,3 +1,4 @@
+
 import os
 
 import chromadb
@@ -24,18 +25,38 @@ class VectorStore:
         document: str,
         metadata: dict | None = None,
     ):
+        normalized_metadata = metadata or {}
+
+        # Normalize searchable metadata values.
+        normalized_metadata = {
+            key: (
+                value.strip().lower()
+                if isinstance(value, str)
+                else value
+            )
+            for key, value in normalized_metadata.items()
+        }
+
         self.collection.upsert(
             ids=[str(situation_id)],
             documents=[document],
-            metadatas=[metadata or {}],
+            metadatas=[normalized_metadata],
         )
 
     def search_similar(
         self,
         query: str,
         limit: int = 3,
+        where: dict | None = None,
     ):
+        search_arguments = {
+            "query_texts": [query],
+            "n_results": limit,
+        }
+
+        if where:
+            search_arguments["where"] = where
+
         return self.collection.query(
-            query_texts=[query],
-            n_results=limit,
+            **search_arguments
         )
